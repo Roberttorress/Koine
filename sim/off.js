@@ -1,0 +1,3 @@
+const L=require('./lib.js');(async()=>{const b=await L.chromium.launch();for(let i=0;i<4;i++){const {p,ctx}=await L.mk(b,{limpio:1});await p.click('[data-id=m1]');await p.fill('#kn','A');await p.click('#kok');await p.waitForTimeout(2500);
+console.log(await p.evaluate(async()=>{const o={};for(const k of await caches.keys())o[k]=(await (await caches.open(k)).keys()).map(r=>r.url.slice(21));return [!!navigator.serviceWorker.controller,o,typeof openCamp]}));
+await ctx.setOffline(true);await p.reload().catch(e=>console.log('reload',e.message.slice(0,90)));await p.waitForTimeout(2500);console.log(await p.evaluate(()=>[location.href,typeof TER,typeof openCamp,document.body.innerText.slice(0,80)]),p._errs);await ctx.close()}await b.close()})()

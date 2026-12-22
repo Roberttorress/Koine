@@ -1,0 +1,5 @@
+out/
+datos/*.js
+sim/shots/
+sim/results.jsonl
+__pycache__/
