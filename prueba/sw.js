@@ -1,8 +1,8 @@
-const V='koinev-fb24392a',CORE=['./','./app.css?v=fb24392a','./inicio.js?v=fb24392a','./app.js?v=fb24392a'];
+const V='koinev-1bb32f6f',CORE=['./','./app.css?v=1bb32f6f','./inicio.js?v=1bb32f6f','./app.js?v=1bb32f6f'];
 /* al actualizar se vuelven a bajar los territorios que ya usaba este teléfono; si falta alguno, se queda la versión anterior, que sí abre sin internet */
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{const c=await caches.open(V);await c.addAll(CORE);const T=new Set();
  for(const k of await caches.keys())if(k.indexOf('koinev-')===0)for(const r of await (await caches.open(k)).keys()){const m=/datos\/(\w+)\.js/.exec(r.url);if(m)T.add(m[1])}
- for(const t of T)await c.add('./datos/'+t+'.js?v=fb24392a')})())});
+ for(const t of T)await c.add('./datos/'+t+'.js?v=1bb32f6f')})())});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('koinev-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function race(p,ms){return new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('t')),ms);p.then(r=>{clearTimeout(t);res(r)},e=>{clearTimeout(t);rej(e)})})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
@@ -12,5 +12,5 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  if(r.mode==='navigate'&&(u.pathname===scope||u.pathname===scope+'index.html')){
   const net=fetch(r).then(n=>{if(n.ok&&!n.redirected){const cp=n.clone();caches.open(V).then(c=>c.put('./',cp))}return n});
   e.respondWith(caches.match('./').then(h=>h?race(net,3000).catch(()=>h):net).catch(()=>fetch(r)));return}
- if(u.search.indexOf('v=fb24392a')>=0){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(n=>{if(n.ok){const cp=n.clone();caches.open(V).then(c=>c.put(r,cp))}return n})).catch(()=>fetch(r)))}
+ if(u.search.indexOf('v=1bb32f6f')>=0){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(n=>{if(n.ok){const cp=n.clone();caches.open(V).then(c=>c.put(r,cp))}return n})).catch(()=>fetch(r)))}
 });
